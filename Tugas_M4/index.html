@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Alumni FKOM - Universitas Kuningan</title>
+    <!-- Menghubungkan ke file CSS eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#beranda" class="nav-brand">
+            <span>FKOM</span> Portal Alumni UNIKU
+        </a>
+        <ul class="nav-links">
+            <li><a href="#beranda" class="nav-item active">Beranda</a></li>
+            <li><a href="#statistik" class="nav-item">Statistik</a></li>
+            <li><a href="#direktori" class="nav-item">Direktori Alumni</a></li>
+            <li><a href="#tentang" class="nav-item">Tentang</a></li>
+            <li><a href="#form-daftar" class="nav-btn">+ Daftar Alumni</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <header class="hero" id="beranda">
+        <h1>Ikatan Keluarga Alumni Fakultas Ilmu Komputer</h1>
+        <p>Wadah silaturahmi, jejaring karier, dan pendataan lulusan Universitas Kuningan berbasis pemrograman JavaScript </p>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- 4 KARTU STATISTIK -->
+        <section class="stats-grid" id="statistik">
+            <div class="stat-card">
+                <h3>Total Alumni</h3>
+                <div class="angka" id="statTotal">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Sudah Bekerja</h3>
+                <div class="angka" id="statKerja">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Wirausaha</h3>
+                <div class="angka" id="statWirausaha">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Studi Lanjut</h3>
+                <div class="angka" id="statStudi">0</div>
+            </div>
+        </section>
+
+        <!-- GRID FORM & TABEL DIREKTORI -->
+        <section class="content-grid" id="direktori">
+            <!-- FORM INPUT ALUMNI -->
+            <div class="card" id="form-daftar">
+                <div class="card-header">
+                    <h2>Form Input Data Alumni</h2>
+                </div>
+                <form id="formAlumni">
+                    <div class="form-group">
+                        <label for="nim">Nomor Induk Mahasiswa (NIM)</label>
+                        <input type="text" id="nim" placeholder="Contoh: 20210910026" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" placeholder="Masukkan nama lengkap alumni" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodi">Program Studi</label>
+                        <select id="prodi">
+                            <option value="SI">Sistem Informasi</option>
+                            <option value="TI">Teknik Informatika</option>
+                            <option value="DKV">Desain Komunikasi Visual (DKV)</option>
+                            <option value="TS">Teknik Sipil</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tahunLulus">Tahun Lulus</label>
+                            <input type="number" id="tahunLulus" min="2005" max="2026" value="2025" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="statusKerja">Status Karier</label>
+                            <select id="statusKerja">
+                                <option value="Bekerja">Bekerja</option>
+                                <option value="Wirausaha">Wirausaha</option>
+                                <option value="Studi Lanjut">Studi Lanjut</option>
+                                <option value="Mencari Kerja">Mencari Kerja</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="instansi">Nama Perusahaan / Usaha / Kampus</label>
+                        <input type="text" id="instansi" placeholder="Contoh: PT Telkom Indonesia / -" required>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn-simpan">Simpan Data Alumni</button>
+                        <button type="button" id="btnHapusTerakhir" class="btn-hapus">Hapus Data Terakhir (pop)</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- TABEL DIREKTORI ALUMNI -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Direktori Alumni Terdaftar</h2>
+                    <input type="text" id="inputCari" class="search-box" placeholder="Cari nama atau prodi...">
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>NIM & Nama</th>
+                                <th>Program Studi</th>
+                                <th>Tahun & Kategori</th>
+                                <th>Instansi</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelBody">
+                            <!-- Data ditampilkan melalui perulangan JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION TENTANG -->
+        <section class="about-section" id="tentang">
+            <div>
+                <h3 class="about-title">Tentang Sistem Portal Alumni</h3>
+                <p class="about-desc">Dibangun sebagai implementasi Praktikum Web Design Modul 4 (Variabel, Tipe Data, Percabangan, Perulangan, Fungsi, Array/Object, dan Event Handling).</p>
+            </div>
+            <button type="button" id="btnInfoKampus" class="btn-info">Info Kampus</button>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 <strong>Portal Alumni Fakultas Ilmu Komputer - Universitas Kuningan</strong>. Dibuat oleh Adelya Samratul Fu'adah.</p>
+    </footer>
+
+<script>
+    // =====================================================
+    // 1. VARIABEL DAN TIPE DATA (const, let, Boolean, Array, Object)
+    // =====================================================
+    const namaKampus = "Universitas Kuningan";
+    let statusAplikasiAktif = true;
+
+    let dataAlumni = [
+        {
+            nim: "20210910014",
+            nama: "Rizky Pratama",
+            prodi: "Sistem Informasi",
+            tahunLulus: 2025,
+            kategori: "Fresh Graduate",
+            instansi: "Bank BJB",
+            status: "Bekerja"
+        },
+        {
+            nim: "20190910032",
+            nama: "Nadia Putri",
+            prodi: "Desain Komunikasi Visual",
+            tahunLulus: 2023,
+            kategori: "Alumni Baru",
+            instansi: "Kuningan Creative Studio",
+            status: "Wirausaha"
+        },
+        {
+            nim: "20180910008",
+            nama: "Fajar Nugraha",
+            prodi: "Teknik Sipil",
+            tahunLulus: 2022,
+            kategori: "Alumni Senior",
+            instansi: "PT Wijaya Karya (WIKA)",
+            status: "Bekerja"
+        }
+    ];
+
+    // =====================================================
+    // 2. STRUKTUR KONTROL PERCABANGAN (switch & if - else if - else)
+    // =====================================================
+    function getNamaProdi(kodeProdi) {
+        switch (kodeProdi) {
+            case "SI":
+                return "Sistem Informasi";
+            case "TI":
+                return "Teknik Informatika";
+            case "DKV":
+                return "Desain Komunikasi Visual";
+            case "TS":
+                return "Teknik Sipil";
+            default:
+                return "Sistem Informasi";
+        }
+    }
+
+    function tentukanKategori(tahun) {
+        if (tahun >= 2025) {
+            return "Fresh Graduate";
+        } else if (tahun >= 2023) {
+            return "Alumni Baru";
+        } else {
+            return "Alumni Senior";
+        }
+    }
+
+    function pilihWarnaBadge(status) {
+        if (status === "Bekerja") {
+            return "badge-kerja";
+        } else if (status === "Wirausaha") {
+            return "badge-wirausaha";
+        } else if (status === "Studi Lanjut") {
+            return "badge-studi";
+        } else {
+            return "badge-cari";
+        }
+    }
+
+    // =====================================================
+    // 3. FUNGSI & PERULANGAN (for & while)
+    // =====================================================
+    const hitungTotalData = (arr) => arr.length;
+
+    function updateKartuStatistik() {
+        let i = 0;
+        let jmlKerja = 0;
+        let jmlWirausaha = 0;
+        let jmlStudi = 0;
+
+        while (i < dataAlumni.length) {
+            if (dataAlumni[i].status === "Bekerja") {
+                jmlKerja++;
+            } else if (dataAlumni[i].status === "Wirausaha") {
+                jmlWirausaha++;
+            } else if (dataAlumni[i].status === "Studi Lanjut") {
+                jmlStudi++;
+            }
+            i++;
+        }
+
+        document.getElementById("statTotal").textContent = hitungTotalData(dataAlumni);
+        document.getElementById("statKerja").textContent = jmlKerja;
+        document.getElementById("statWirausaha").textContent = jmlWirausaha;
+        document.getElementById("statStudi").textContent = jmlStudi;
+    }
+
+    function renderTabel(kataKunci = "") {
+        const tbody = document.getElementById("tabelBody");
+        tbody.innerHTML = "";
+        let nomorUrut = 1;
+
+        for (let i = 0; i < dataAlumni.length; i++) {
+            let item = dataAlumni[i];
+            let teksCari = kataKunci.toLowerCase();
+
+            // Filter pencarian berdasarkan nama atau program studi
+            if (item.nama.toLowerCase().includes(teksCari) || item.prodi.toLowerCase().includes(teksCari)) {
+                let badgeClass = pilihWarnaBadge(item.status);
+                tbody.innerHTML +=
+                    "<tr>" +
+                        "<td>" + nomorUrut + "</td>" +
+                        "<td><strong>" + item.nama + "</strong><br><small class='text-muted'>" + item.nim + "</small></td>" +
+                        "<td>" + item.prodi + "</td>" +
+                        "<td>" + item.tahunLulus + "<br><small class='text-primary'>" + item.kategori + "</small></td>" +
+                        "<td>" + item.instansi + "</td>" +
+                        "<td><span class='badge " + badgeClass + "'>" + item.status + "</span></td>" +
+                    "</tr>";
+                nomorUrut++;
+            }
+        }
+
+        updateKartuStatistik();
+    }
+
+    // =====================================================
+    // 4. EVENT HANDLING (addEventListener & preventDefault)
+    // =====================================================
+    const formAlumni = document.getElementById("formAlumni");
+    formAlumni.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        let nim = document.getElementById("nim").value;
+        let nama = document.getElementById("nama").value;
+        let prodi = getNamaProdi(document.getElementById("prodi").value);
+        let tahun = Number(document.getElementById("tahunLulus").value);
+        let status = document.getElementById("statusKerja").value;
+        let instansi = document.getElementById("instansi").value;
+
+        // Menambah Object baru ke Array menggunakan Array.push()
+        dataAlumni.push({
+            nim: nim,
+            nama: nama,
+            prodi: prodi,
+            tahunLulus: tahun,
+            kategori: tentukanKategori(tahun),
+            instansi: instansi,
+            status: status
+        });
+
+        alert("Data alumni " + nama + " berhasil ditambahkan ke direktori!");
+        renderTabel();
+        formAlumni.reset();
+    });
+
+    // Event Hapus Data Terakhir menggunakan Array.pop()
+    document.getElementById("btnHapusTerakhir").addEventListener("click", function() {
+        if (dataAlumni.length > 0) {
+            let dihapus = dataAlumni.pop();
+            alert("Data terakhir (" + dihapus.nama + ") telah dihapus.");
+            renderTabel();
+        } else {
+            alert("Tidak ada data alumni yang tersisa.");
+        }
+    });
+
+    // Event Pencarian Real-time (keyup)
+    document.getElementById("inputCari").addEventListener("keyup", function(event) {
+        renderTabel(event.target.value);
+    });
+
+    // Event Klik Menu Navbar
+    const navItems = document.querySelectorAll(".nav-item");
+    for (let i = 0; i < navItems.length; i++) {
+        navItems[i].addEventListener("click", function() {
+            for (let j = 0; j < navItems.length; j++) {
+                navItems[j].classList.remove("active");
+            }
+            this.classList.add("active");
+        });
+    }
+
+    // Event Tombol Info Kampus
+    document.getElementById("btnInfoKampus").addEventListener("click", function() {
+        alert("Portal Resmi Alumni Fakultas Ilmu Komputer - " + namaKampus);
+    });
+
+    if (statusAplikasiAktif) {
+        renderTabel();
+    }
+</script>
+
+</body>
+</html>
